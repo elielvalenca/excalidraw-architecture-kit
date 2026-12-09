@@ -1,0 +1,26 @@
+{
+  "name": "excalidraw-ds-lib",
+  "version": "1.0.0",
+  "description": "Design-system Excalidraw libraries: architecture components, connectors, AWS and Google Cloud icons, open source logos.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "preview": "node scripts/build.mjs && node scripts/preview.mjs && node scripts/serve.mjs",
+    "shot": "node scripts/render.mjs shot",
+    "gallery": "node scripts/render.mjs gallery"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "fontkit": "^3.0.0",
+    "lucide-static": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.40.0",
+    "svgpath": "^2.7.1"
+  }
+}

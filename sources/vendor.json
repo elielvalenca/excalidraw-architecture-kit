@@ -1,0 +1,19 @@
+{
+  "aws": {
+    "name": "AWS Architecture Icons",
+    "page": "https://aws.amazon.com/architecture/icons/",
+    "release": "2026-07-31",
+    "packages": [
+      "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip"
+    ]
+  },
+  "gcp": {
+    "name": "Google Cloud icons",
+    "page": "https://cloud.google.com/icons",
+    "release": "2025 (core products) + legacy set",
+    "packages": [
+      "https://services.google.com/fh/files/misc/core-products-icons.zip",
+      "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip"
+    ]
+  }
+}

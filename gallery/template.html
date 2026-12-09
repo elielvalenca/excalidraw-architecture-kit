@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca Excalidraw DS</title>
+<meta name="claude:search" content="Catálogo visual de uma biblioteca do Excalidraw para diagramas de arquitetura: componentes, dados e mensageria, conectores, ícones AWS e Google Cloud e logos open source. Cada item aparece como o Excalidraw o desenha, em tiles agrupados por biblioteca, para revisão antes de importar. Parecido com uma folha de especificação de um icon set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet spec sheet — the icons are the content, the page just frames them.
+   IDEA: the Excalidraw library panel blown up into a printed specimen sheet.
+   PICTURE: the opening band shows a strip of real items from each library at large size.
+   COLOUR and TYPE: white ground, Excalidraw ink #1e1e1e, accent = Excalidraw violet #6965db; Nunito (the labels' own font).
+   LAYOUT: sticky section links, then one band per library with an even grid of cells. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--panel:light-dark(#f8f9fa,#1b1b1f);--line:light-dark(#e9ecef,#2c2c33);--ink:light-dark(#1e1e1e,#e3e3e8);--muted:light-dark(#6c727a,#9a9aa3);--accent:light-dark(#6965db,#a8a5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:17px;max-width:62ch;color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:24px 0 0;padding:0;list-style:none}
+.stats b{font-size:28px;font-weight:800;display:block;line-height:1.1}
+.stats span{color:var(--muted);font-size:14px}
+nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:none;color:var(--accent)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lib{padding:clamp(28px,4vw,48px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.lib>header,.lib>.grid{max-width:1240px;margin-inline:auto}
+.lib h2{font-size:24px;font-weight:800;margin:0}
+.lib header p{margin:4px 0 6px;color:var(--muted);max-width:70ch}
+.count{font-size:13px;color:var(--muted)}
+code{font-size:13px;background:var(--panel);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:20px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+figure{margin:0;background:var(--panel);border-radius:12px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+figure svg{width:100%;height:112px}
+.wide figure svg{height:150px}
+figcaption{font-size:13px;color:var(--muted);text-align:center}
+/* the SVGs are light-mode exports; in dark theme apply Excalidraw's own dark filter */
+:root[data-theme=dark] figure svg{filter:invert(93%) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure svg{filter:invert(93%) hue-rotate(180deg)}}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;max-width:1240px;margin:0 auto}
+.notes h3{font-size:16px;margin:0 0 4px}
+.notes p{margin:0;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Biblioteca Excalidraw para diagramas de arquitetura</h1>
+  <p class="lede">Todos os itens abaixo foram desenhados pelo próprio renderizador do Excalidraw a partir dos arquivos <code>.excalidrawlib</code>. É o que aparece no canvas ao arrastar um item da biblioteca.</p>
+  <ul class="stats">
+    <li><b>{{TOTAL}}</b><span>itens</span></li>
+    <li><b>{{LIBS}}</b><span>bibliotecas</span></li>
+    <li><b>64 px</b><span>tile, grade de 8</span></li>
+    <li><b>0</b><span>imagens: tudo é vetor nativo</span></li>
+  </ul>
+</div></header>
+<nav aria-label="Bibliotecas"><div class="wrap">{{NAV}}<a href="#padroes">Padrões</a></div></nav>
+<main>
+{{BODY}}
+</main>
+<section class="band" id="padroes">
+  <div class="notes">
+    <div><h3>Tile e traço</h3><p>Tile de 64 px com raio 12, glifo de 32 px, traço 2 e estilo Architect (roughness 0). Rótulo em Nunito 16, quebrado em duas linhas acima de 104 px.</p></div>
+    <div><h3>Cores</h3><p>Só a paleta nativa do Excalidraw: tom 0 no fundo e tom 8 no traço. Azul para compute, violeta para mensageria, verde para dados, laranja para borda, vermelho para segurança, teal para observabilidade, cinza para atores.</p></div>
+    <div><h3>Logos</h3><p>Vetorizados em polígonos nativos. Furos são pintados com a cor do tile, por isso todo logo fica sobre um tile. AWS e Google Cloud ficam fiéis aos originais; open source usa o glifo monocromático do Simple Icons.</p></div>
+    <div><h3>Modo escuro</h3><p>O Excalidraw inverte as cores do canvas. Os ícones coloridos de nuvem aparecem com matiz trocado no editor; exportando em modo claro, as cores saem corretas.</p></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Glifos: Lucide (ISC). Logos: Simple Icons (CC0, marcas dos respectivos donos), AWS Architecture Icons e Google Cloud icons, usados conforme as páginas oficiais de ícones para diagramas.</div></footer>
+</body>
+</html>
