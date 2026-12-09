@@ -1,8 +1,13 @@
 {
-  "name": "excalidraw-ds-lib",
+  "name": "excalidraw-architecture-kit",
   "version": "1.0.0",
   "description": "Design-system Excalidraw libraries: architecture components, connectors, AWS and Google Cloud icons, open source logos.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elielvalenca/excalidraw-architecture-kit.git"
+  },
+  "homepage": "https://github.com/elielvalenca/excalidraw-architecture-kit",
   "private": true,
   "type": "module",
   "scripts": {

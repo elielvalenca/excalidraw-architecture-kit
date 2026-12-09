@@ -1,4 +1,4 @@
-# Excalidraw DS lib
+# Excalidraw Architecture Kit
 
 Generates design-system-quality Excalidraw libraries (`dist/*.excalidrawlib`): concept tiles, connectors and annotations, official AWS and Google Cloud icons, and monochrome open source logos. The library will be published publicly.
 

@@ -1,7 +1,11 @@
-# Excalidraw DS lib
+# Excalidraw Architecture Kit
 
-Bibliotecas `.excalidrawlib` com padrão de design system: componentes de arquitetura,
-dados & mensageria, ícones oficiais da AWS e logos open source monocromáticos.
+Bibliotecas `.excalidrawlib` com padrão de design system para diagramas de arquitetura:
+componentes, dados e mensageria, conectores e anotações, ícones oficiais da AWS e do
+Google Cloud e logos open source monocromáticos.
+
+> Projeto da comunidade, sem vínculo com o Excalidraw, a AWS, o Google ou os donos das
+> marcas incluídas.
 
 ```
 npm install
