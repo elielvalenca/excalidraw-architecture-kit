@@ -4,6 +4,8 @@ import libs from "virtual:libs";
 const qs = new URLSearchParams(location.search);
 const dark = qs.has("dark");
 const only = qs.get("only");
+const limit = Number(qs.get("limit")) || Infinity; // first N items per library (README image)
+if (qs.has("clean")) document.body.classList.add("clean");
 if (qs.get("size")) document.documentElement.style.setProperty("--cell", qs.get("size") + "px");
 document.body.classList.toggle("dark", dark);
 
@@ -16,7 +18,10 @@ document.body.classList.toggle("dark", dark);
     root.append(sec);
     const grid = sec.querySelector(".grid");
     // go through the same restore path Excalidraw uses when importing a library
-    const items = restoreLibraryItems(lib.libraryItems, "published");
+    // wide items (connectors, boundaries) take two cells in the compact view
+    const wide = name.startsWith("03");
+    if (wide) sec.classList.add("wide");
+    const items = restoreLibraryItems(lib.libraryItems, "published").slice(0, wide ? Math.floor(limit / 2) : limit);
     for (const item of items) {
       const svg = await exportToSvg({
         elements: item.elements,

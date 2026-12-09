@@ -2,6 +2,7 @@
 //
 //   node scripts/render.mjs shot [--only=10-aws] [--dark] [--size=128] [--out=file.png]
 //       Screenshot of the preview page (default out: preview/out/shot[-dark].png).
+//       --limit=N (first N items per library), --clean (no debug captions), --height=px
 //   node scripts/render.mjs gallery
 //       Rebuilds gallery/index.html (static review page) from the rendered preview.
 //
@@ -51,6 +52,8 @@ try {
     if (opt.only) q.set("only", opt.only);
     if (opt.dark) q.set("dark", "");
     if (opt.size) q.set("size", opt.size);
+    if (opt.limit) q.set("limit", opt.limit);
+    if (opt.clean) q.set("clean", "");
     const out = path.resolve(opt.out ?? `preview/out/shot${opt.dark ? "-dark" : ""}.png`);
     const height = opt.height ?? (opt.only ? 1100 : 2800);
     await chrome([`--window-size=1440,${height}`, `--screenshot=${out}`, `${base}?${q}`]);

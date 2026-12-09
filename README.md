@@ -7,6 +7,13 @@ Google Cloud e logos open source monocromáticos.
 > Projeto da comunidade, sem vínculo com o Excalidraw, a AWS, o Google ou os donos das
 > marcas incluídas.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
+  <img alt="Amostra das bibliotecas: componentes, dados e mensageria, conectores, AWS, Google Cloud e logos open source, desenhados pelo próprio Excalidraw" src="docs/preview.png">
+</picture>
+
+Os 137 itens, por biblioteca, estão na tabela abaixo. A imagem é gerada com `npm run readme-image`.
+
 ```
 npm install
 npm run build     # baixa os ícones oficiais (1ª vez) e gera dist/*.excalidrawlib

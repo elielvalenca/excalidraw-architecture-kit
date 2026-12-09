@@ -15,7 +15,8 @@
     "vendor": "node scripts/vendor.mjs",
     "preview": "node scripts/build.mjs && node scripts/preview.mjs && node scripts/serve.mjs",
     "shot": "node scripts/render.mjs shot",
-    "gallery": "node scripts/render.mjs gallery"
+    "gallery": "node scripts/render.mjs gallery",
+    "readme-image": "node scripts/render.mjs shot --limit=11 --size=112 --clean --height=990 --out=docs/preview.png && node scripts/render.mjs shot --limit=11 --size=112 --clean --height=990 --dark --out=docs/preview-dark.png"
   },
   "devDependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
